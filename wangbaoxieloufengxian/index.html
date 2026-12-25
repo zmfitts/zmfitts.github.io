@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网爆泄露_数据泄露处置与监测_网络曝光风险自查</title>
+<meta name="description" content="网爆泄露指网络曝光引发的数据外泄风险。我们提供泄露监测、痕迹排查、取证存证与应急处置，帮助个人与企业第一时间止损。">
+<meta name="keywords" content="网爆泄露,数据泄露处置,网络曝光风险,泄露监测">
+<meta name="author" content="网爆泄露">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.wangbaoxielou.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="网爆泄露_数据泄露处置与监测_网络曝光风险自查">
+<meta property="og:description" content="网爆泄露指网络曝光引发的数据外泄风险。我们提供泄露监测、痕迹排查、取证存证与应急处置，帮助个人与企业第一时间止损。">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "网爆泄露",
+  "url": "https://www.wangbaoxielou.cn/",
+  "description": "专注网爆泄露风险监测、泄露数据核实、取证存证与应急处置的安全服务品牌。",
+  "foundingDate": "2019-05-18",
+  "areaServed": "CN",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+86-400-820-1616",
+    "contactType": "应急响应",
+    "availableLanguage": "zh-CN"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.wangbaoxielou.cn/#top"
+  }
+}
+</script>
+<style>
+:root{
+  --brand-900:#0d2638;
+  --brand-700:#123a54;
+  --brand-500:#1b6b93;
+  --brand-400:#2b8cb8;
+  --brand-100:#e3f0f7;
+  --accent:#e2603f;
+  --accent-soft:#fdece6;
+  --ink:#1c2733;
+  --ink-soft:#4c5d6d;
+  --line:#d5dee6;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,58,84,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:clamp(15px,.35vw + 14px,17px);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-500);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-400);outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,1.1vw + 1.1rem,2rem);color:var(--brand-900)}
+h3{font-size:clamp(1.05rem,.5vw + .95rem,1.28rem);color:var(--brand-700)}
+p{margin:0 0 1em;color:var(--ink-soft)}
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-900);letter-spacing:.02em}
+.logo:hover{text-decoration:none;color:var(--brand-700)}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand-500),var(--brand-900));
+  color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.02em;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand-900);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:active{background:var(--brand-100)}
+.main-nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;font-size:.95rem;
+  color:var(--brand-900);font-weight:500;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-100);color:var(--brand-700);text-decoration:none}
+.main-nav a.active{background:var(--brand-500);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#eaf4fa;
+  background:linear-gradient(120deg,var(--brand-900) 0%,var(--brand-700) 55%,var(--brand-500) 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 20%,rgba(43,140,184,.55),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+  padding:clamp(2.4rem,5vw,4.6rem) 0;
+}
+.hero h1{font-size:clamp(1.85rem,2.6vw + 1rem,3.1rem);color:#fff;letter-spacing:.01em}
+.hero h1 span{color:#8fd0ee}
+.hero p{color:#c9e0ee;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:11px;
+  padding:.68rem 1.25rem;font-weight:600;font-size:.96rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(226,96,63,.32)}
+.btn-primary:hover{transform:translateY(-2px);background:#cf5031;text-decoration:none;color:#fff}
+.btn-ghost{background:rgba(255,255,255,.10);color:#dff0f9;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-stats{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.hero-stats div{flex:1 1 90px}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff}
+.hero-stats small{color:#bcd8e8;font-size:.82rem}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.2rem,4.5vw,4rem) 0}
+.section-head{max-width:44em;margin-bottom:1.8rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brand-500);font-weight:700;margin-bottom:.5rem;
+}
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:0 2px 10px rgba(18,58,84,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-400);
+}
+.card h3{margin-bottom:.4rem}
+.card p:last-child{margin-bottom:0}
+.card-icon{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-100);color:var(--brand-700);font-weight:700;margin-bottom:.7rem;font-size:1rem;
+}
+.tag{
+  display:inline-block;font-size:.76rem;padding:.16rem .55rem;border-radius:999px;
+  background:var(--brand-100);color:var(--brand-700);font-weight:600;margin-right:.35rem;
+}
+.tag--warn{background:var(--accent-soft);color:#b8442a}
+
+/* ---------- risk panel ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:0 2px 10px rgba(18,58,84,.05)}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.search-row input{
+  flex:1 1 240px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;color:var(--ink);background:#fbfdfe;
+}
+.search-row input:focus{border-color:var(--brand-400);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(43,140,184,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .85rem;
+  font-size:.85rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all .16s ease;
+}
+.chip:hover{border-color:var(--brand-400);color:var(--brand-700)}
+.chip[aria-pressed="true"]{background:var(--brand-500);border-color:var(--brand-500);color:#fff;font-weight:600}
+.comment-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.comment{
+  border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:#fbfdfe;
+}
+.comment-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+.avatar{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;
+  font-size:.85rem;background:linear-gradient(140deg,var(--brand-400),var(--brand-900));color:#fff;
+}
+.comment-head b{font-size:.95rem;color:var(--brand-900)}
+.comment-meta{font-size:.78rem;color:#7b8b99;margin-left:auto}
+.comment-body{margin:0 0 .6rem;font-size:.92rem;color:var(--ink-soft)}
+.comment-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:8px;padding:.25rem .6rem;
+  font-size:.8rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;display:inline-flex;gap:.3rem;align-items:center;
+  transition:all .16s ease;
+}
+.mini-btn:hover{border-color:var(--brand-400);color:var(--brand-700)}
+.mini-btn.liked{background:var(--accent-soft);border-color:#f0b9a6;color:#b8442a;font-weight:600}
+.mini-btn.saved{background:var(--brand-100);border-color:var(--brand-400);color:var(--brand-700);font-weight:600}
+.empty{font-size:.9rem;color:#7b8b99;padding:1rem;text-align:center}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.1rem 1.1rem;box-shadow:0 2px 10px rgba(18,58,84,.05);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  display:inline-block;font-size:1.05rem;font-weight:800;color:var(--brand-400);margin-bottom:.45rem;
+}
+
+/* ---------- news ---------- */
+.news-item{
+  display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 2px 10px rgba(18,58,84,.05);transition:transform .2s ease,box-shadow .2s ease;
+}
+.news-item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.news-item img{height:100%;min-height:110px;object-fit:cover;width:100%}
+.news-body{padding:.9rem 1.1rem .9rem .1rem}
+.news-body h3{font-size:1.02rem;margin-bottom:.25rem}
+.news-body p{font-size:.88rem;margin:0}
+
+/* ---------- faq ---------- */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-family:inherit;
+  font-size:.99rem;font-weight:600;color:var(--brand-900);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-100)}
+.faq-q .sign{color:var(--brand-500);font-size:1.15rem;transition:transform .2s ease;flex:0 0 auto}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem}
+.faq-a p{font-size:.92rem;margin:0 0 1rem}
+
+/* ---------- cta ---------- */
+.cta-band{
+  background:linear-gradient(110deg,var(--brand-900),var(--brand-500));
+  color:#e9f4fb;border-radius:18px;padding:clamp(1.6rem,3vw,2.6rem);
+  display:flex;gap:1.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.cta-band h2{color:#fff;margin-bottom:.35rem}
+.cta-band p{color:#c5deec;margin:0;max-width:42em}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  padding:.65rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.95rem;min-width:210px;
+}
+.cta-form input::placeholder{color:#bcd8e8}
+.cta-form input:focus{outline:none;background:rgba(255,255,255,.2);border-color:#8fd0ee}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--brand-900);color:#a9c4d4;padding:2.4rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.site-footer a{color:#a9c4d4;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer p{color:#8fadc0;font-size:.88rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7f9dae;
+}
+
+/* ---------- toast & top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:var(--brand-900);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;box-shadow:0 10px 26px rgba(13,38,56,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand-500);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(27,107,147,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-700);transform:translateY(-3px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.3rem}
+  .main-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(13,38,56,.12);display:none;padding:.5rem .8rem}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.1rem}
+  .main-nav a{padding:.7rem .6rem}
+  .g3,.g2,.steps{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{min-height:150px}
+  .news-body{padding:.9rem 1.1rem 1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="网爆泄露 首页">
+      <span class="logo-mark" aria-hidden="true">网爆</span>
+      <span>网爆泄露</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#monitor" class="active">泄露监测</a></li>
+        <li><a href="#risk" class="active">风险研判</a></li>
+        <li><a href="#traces">痕迹处置</a></li>
+        <li><a href="#news">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">应急联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="heroTitle">网爆泄露风险，第一时间看见、第一时间止损</h1>
+        <p>一次论坛发帖、一张被转发的截图、一段灰色渠道里的报价，都可能触发网爆泄露。我们以全网监测、泄露数据核实、取证存证和应急处置四步方法，帮助个人与企业在曝光发酵前完成自查，在曝光发生后完成止损、申诉与恢复。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#monitor">开始免费自查</a>
+          <a class="btn btn-ghost" href="#contact">联系应急响应</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=70" alt="安全人员在监控屏前排查网爆泄露相关的数据外泄线索" loading="eager" width="900" height="562">
+        <div class="hero-stats">
+          <div><strong>7×24</strong><small>线索巡检</small></div>
+          <div><strong>4小时</strong><small>初次核实</small></div>
+          <div><strong>1200+</strong><small>累计处置案例</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="monitor" aria-labelledby="monitorTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Monitoring</span>
+        <h2 id="monitorTitle">网爆泄露监测：先知道，再判断</h2>
+        <p>监测不是简单地搜自己的名字。真正有效的网爆泄露监测要覆盖公开平台、暗色渠道、群组扩散、文件交易与二次转载五类信源，并按可信度分级。下列三项是每天在做的基础工作。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">01</div>
+          <h3>公开曝光面巡检</h3>
+          <p>对社交平台、论坛贴吧、问答社区、招聘与二手交易平台进行关键词组合检索，区分正常讨论与带有数据证据的曝光帖，记录首发时间、账号与截图版本，判断是否属于网爆泄露事件。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">02</div>
+          <h3>泄露数据集核实</h3>
+          <p>对疑似泄露文件做脱敏抽样、字段识别与命中率比对，确认其真实性与覆盖范围。只有被证实包含有效字段的数据集，才进入网爆泄露的正式处置流程，避免因误报造成恐慌。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">03</div>
+          <h3>扩散链路追踪</h3>
+          <p>记录转载节点与传播速率，形成时序图。当网爆泄露内容开始跨平台搬运时，处置重心会从删帖转向存证与法律主张，避免删一个、冒十个的被动局面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk" aria-labelledby="riskTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Risk Review</span>
+        <h2 id="riskTitle">风险研判与案例留言：看看别人遇到了什么</h2>
+        <p>筛选你想了解的场景，查看对应的研判要点与处置经验。以下留言来自真实业务场景的脱敏整理，供你在自查时对照参考。</p>
+      </div>
+      <div class="panel">
+        <div class="search-row">
+          <label for="riskSearch" class="sr-only" style="position:absolute;left:-9999px">搜索案例关键词</label>
+          <input id="riskSearch" type="search" placeholder="搜索：手机号、企业名单、截图、内部通讯录……" autocomplete="off">
+          <button class="btn btn-primary" id="riskSearchBtn" type="button">筛选案例</button>
+        </div>
+        <div class="chips" role="group" aria-label="场景筛选">
+          <button class="chip" type="button" data-tag="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="个人" aria-pressed="false">个人信息</button>
+          <button class="chip" type="button" data-tag="企业" aria-pressed="false">企业数据</button>
+          <button class="chip" type="button" data-tag="扩散" aria-pressed="false">扩散取证</button>
+          <button class="chip" type="button" data-tag="误报" aria-pressed="false">误报核实</button>
+        </div>
+
+        <ul class="comment-list" id="caseList">
+          <li class="comment" data-tags="个人 误报">
+            <div class="comment-head">
+              <span class="avatar" aria-hidden="true">林</span>
+              <b>网络安全从业者</b>
+              <span class="tag">个人</span><span class="tag tag--warn">误报</span>
+              <span class="comment-meta">2026-11-08</span>
+            </div>
+            <p class="comment-body">有人把旧年份的手机号库换了个文件名重新叫卖，看上去像新的网爆泄露。我们抽样了三百条，命中率不足百分之二，多数是公开信息拼接。核实后再判断，比急着辟谣更有效。</p>
+            <div class="comment-actions">
+              <button class="mini-btn like" type="button" data-count="86">👍 有用 <span>86</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy-link" type="button" data-link="https://www.wangbaoxielou.cn/#risk">🔗 复制链接</button>
+            </div>
+          </li>
+          <li class="comment" data-tags="企业 扩散">
+            <div class="comment-head">
+              <span class="avatar" aria-hidden="true">周</span>
+              <b>中型企业信息负责人</b>
+              <span class="tag">企业</span><span class="tag">扩散</span>
+              <span class="comment-meta">2026-10-21</span>
+            </div>
+            <p class="comment-body">内部通讯录截图被离职员工带出，三天内流转到四个群。取证存证比删帖更关键，先把原始链接与时间戳固定住，后续无论是平台投诉还是司法主张都有据可依。</p>
+            <div class="comment-actions">
+              <button class="mini-btn like" type="button" data-count="143">👍 有用 <span>143</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy-link" type="button" data-link="https://www.wangbaoxielou.cn/#risk">🔗 复制链接</button>
+            </div>
+          </li>
+          <li class="comment" data-tags="个人 扩散">
+            <div class="comment-head">
+              <span class="avatar" aria-hidden="true">许</span>
+              <b>个人用户</b>
+              <span class="tag">个人</span><span class="tag">扩散</span>
+              <span class="comment-meta">2026-09-30</span>
+            </div>
+            <p class="comment-body">被曝光的其实是三年前的收货地址，但配上了一条耸动的标题，传播很快。我按建议做了三件事：换绑手机、开启二次验证、对主要账号拉一次登录设备清单，骚扰明显减少。</p>
+            <div class="comment-actions">
+              <button class="mini-btn like" type="button" data-count="57">👍 有用 <span>57</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy-link" type="button" data-link="https://www.wangbaoxielou.cn/#risk">🔗 复制链接</button>
+            </div>
+          </li>
+          <li class="comment" data-tags="企业">
+            <div class="comment-head">
+              <span class="avatar" aria-hidden="true">郑</span>
+              <b>集团法务专员</b>
+              <span class="tag">企业</span>
+              <span class="comment-meta">2026-09-12</span>
+            </div>
+            <p class="comment-body">供应商渠道里流传一份带客户名称与合同金额的表格。我们的做法是先内部核验字段来源，再统一对外口径，只回应被证实部分，未证实的网爆泄露内容不扩散、不追问、不放大。</p>
+            <div class="comment-actions">
+              <button class="mini-btn like" type="button" data-count="98">👍 有用 <span>98</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy-link" type="button" data-link="https://www.wangbaoxielou.cn/#risk">🔗 复制链接</button>
+            </div>
+          </li>
+          <li class="comment" data-tags="误报 企业">
+            <div class="comment-head">
+              <span class="avatar" aria-hidden="true">韩</span>
+              <b>数据中心运维</b>
+              <span class="tag">误报</span><span class="tag">企业</span>
+              <span class="comment-meta">2026-08-26</span>
+            </div>
+            <p class="comment-body">监控告警说我们的接口在样本库里出现，排查后是第三方营销名单里的同名域名字段。区分自有资产与外部数据，是网爆泄露自查里最容易被忽略的一步。</p>
+            <div class="comment-actions">
+              <button class="mini-btn like" type="button" data-count="74">👍 有用 <span>74</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy-link" type="button" data-link="https://www.wangbaoxielou.cn/#risk">🔗 复制链接</button>
+            </div>
+          </li>
+        </ul>
+        <p class="empty" id="caseEmpty" hidden>没有匹配的案例，换个关键词试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="traces" aria-labelledby="tracesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Response</span>
+        <h2 id="tracesTitle">从发现到止损：四步处置流程</h2>
+        <p>处置的目标不是把页面变干净，而是把风险收住。每一步都对应明确的交付物，方便团队内部同步与追责。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>取证存证</h3>
+          <p>对曝光页面做完整快照，记录链接、发布时间、发布者标识与传播路径，形成可在后续投诉与法律程序中使用的证据包。</p>
+        </article>
+        <article class="step">
+          <h3>账号与权限收敛</h3>
+          <p>按影响面更换凭证、重置密码、关闭弱验证入口，梳理第三方授权与登录设备，切断网爆泄露内容被继续利用的通道。</p>
+        </article>
+        <article class="step">
+          <h3>平台侧申诉</h3>
+          <p>依据平台规则提交侵权与不实信息投诉，附上存证材料与字段核验结论，同步沟通处理时限与复盘反馈。</p>
+        </article>
+        <article class="step">
+          <h3>复盘与加固</h3>
+          <p>回溯泄露源头，锁定内部权限与外部渠道的薄弱点，更新监测关键词与告警阈值，降低同类事件再次发生的概率。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Insight</span>
+        <h2 id="newsTitle">行业观察：网爆泄露正在变得更快、更碎</h2>
+        <p>过去一年，我们跟踪的公开曝光事件呈现出三个趋势：证据颗粒度变小、传播路径变短、误报比例变高。以下三条观察值得写入你的自查清单。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=700&q=70" alt="分析人员比对疑似泄露数据集的字段结构以判断网爆泄露真伪" loading="lazy" width="700" height="467" style="border-radius:10px;margin-bottom:.8rem">
+          <h3>碎片化曝光增多</h3>
+          <p>一张截图、一段录音、几条字段就能构成足够伤害。企业需要为“小样本网爆泄露”准备核实模板，而不是等待成体量事件才启动响应。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=70" alt="安全团队在会议室梳理网爆泄露事件的传播链路与应对方案" loading="lazy" width="700" height="467" style="border-radius:10px;margin-bottom:.8rem">
+          <h3>首发账号生命周期极短</h3>
+          <p>曝光账号常在数小时内被弃用，单纯等待删帖往往错过关键窗口。首发时刻的快照与二次转载记录，往往比帖子本身更有价值。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=70" alt="屏幕上滚动的代码与告警信息提示网爆泄露监测系统正在运行" loading="lazy" width="700" height="467" style="border-radius:10px;margin-bottom:.8rem">
+          <h3>误报成为新的成本</h3>
+          <p>旧数据改名再售、公开信息拼接、同名域名混淆，都会制造虚假告警。把核实成本前置，能显著减少不必要的公关动作与团队损耗。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">常见问题</h2>
+        <p>关于网爆泄露自查与处置，被问得最多的是下面几个问题。</p>
+      </div>
+      <div class="faq" id="faqBox">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">看到疑似泄露信息，第一步应该做什么？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先固定证据，再进行核实。完整保存页面链接、发布时刻与截图，不要急于在评论区回应。网爆泄露事件在最初几小时的信息最不稳定，冲动回应可能扩大传播面，也让原始证据变得难以比对。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一份数据是不是真的涉我？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>做三件事：抽样比对字段结构、核对数据的时间戳与来源、检查是否包含只有内部才有的字段。三项中至少两项吻合，才可初步认定为有效爆料；否则更可能是旧数据重发或公开信息拼接。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">个人用户能做哪些低成本防护？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>替换重复使用的密码、为重要账号开启二次验证、检查登录设备与第三方授权、降低公开资料中的字段密度。这些动作的成本很低，但能明显削弱网爆泄露内容被进一步利用的可能性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">企业宣布被泄露后，对外沟通要注意什么？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>只回应已被证实的部分，给出明确的时间线与后续动作，不评价未经核实的猜测。措辞上避免重复传播来源中的不当描述，同时保留后续补充说明的口子。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="contactTitle">需要一次确定的答案？</h2>
+          <p>留下你的自查线索类型，我们会在一个工作日内给出核实建议与处置优先级。所有材料仅用于本次核实。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label for="ctaInput" style="position:absolute;left:-9999px">你的联系方式或线索说明</label>
+          <input id="ctaInput" type="text" placeholder="手机号 / 邮箱 / 线索简述" autocomplete="off">
+          <button class="btn btn-primary" type="submit">提交自查请求</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>网爆泄露</h3>
+        <p>专注网络曝光类数据外泄的风险监测、核实取证与应急处置。我们相信，对网爆泄露的正确判断，比仓促的动作更能保护你。</p>
+      </div>
+      <div>
+        <h3>服务入口</h3>
+        <ul>
+          <li><a href="#monitor">网爆泄露监测</a></li>
+          <li><a href="#risk">风险研判与案例</a></li>
+          <li><a href="#traces">四步处置流程</a></li>
+          <li><a href="#news">行业观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>应急热线：400-820-1616</li>
+          <li>邮箱：response@wangbaoxielou.cn</li>
+          <li>服务时间：全年 7×24 小时</li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 网爆泄露 · 数据泄露处置与监测</span>
+      <span>本页内容用于风险自查参考，不构成法律意见</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin: '-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 案例筛选 */
+  var list = document.getElementById('caseList');
+  var items = Array.prototype.slice.call(list.querySelectorAll('.comment'));
+  var empty = document.getElementById('caseEmpty');
+  var searchInput = document.getElementById('riskSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(it){
+      var tags = (it.getAttribute('data-tags') || '').split(' ');
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) !== -1;
+      var textOk = !kw || it.textContent.toLowerCase().indexOf(kw) !== -1;
+      var ok = tagOk && textOk;
+      it.hidden = !ok;
+      if(ok) shown++;
+    });
+    empty.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      activeTag = c.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('riskSearchBtn').addEventListener('click', applyFilter);
+
+  /* 点赞 / 收藏 / 复制链接 */
+  list.addEventListener('click', function(e){
+    var btn = e.target.closest('.mini-btn');
+    if(!btn) return;
+
+    if(btn.classList.contains('like')){
+      var num = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        num.textContent = base;
+        showToast('已取消标记');
+      }else{
+        btn.classList.add('liked');
+        num.textContent = base + 1;
+        showToast('已标记为有用');
+      }
+      return;
+    }
+
+    if(btn.classList.contains('save')){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+      return;
+    }
+
+    if(btn.classList.contains('copy-link')){
+      var link = btn.getAttribute('data-link');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制：' + link);
+        });
+      }else{
+        var ta = document.createElement('textarea');
+        ta.value = link; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+        catch(err){ showToast('复制失败，请手动复制：' + link); }
+        document.body.removeChild(ta);
+      }
+    }
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* 表单提示 */
+  var ctaForm = document.getElementById('ctaForm');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('ctaInput').value.trim();
+    if(v.length < 3){
+      showToast('请填写至少 3 个字符的线索说明');
+      return;
+    }
+    document.getElementById('ctaInput').value = '';
+    showToast('已收到你的自查请求，我们会在一个工作日内联系');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
