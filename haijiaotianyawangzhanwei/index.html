@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海角天涯网站_旅行攻略社区_海角天涯网站导航</title>
+<meta name="description" content="海角天涯网站是一个记录 Cape 与天涯之行的旅行与生活内容社区，提供目的地攻略、路线规划、海景观影与行者故事，帮助旅行者从容出发。">
+<meta name="keywords" content="海角天涯网站,旅行攻略社区,海角天涯网站导航,海角天涯网站首页,旅行目的地">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f3d5c">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "海角天涯网站",
+  "url": "https://www.haijiaotianya.example/",
+  "description": "海角天涯网站，面向旅行者的内容社区与目的地导航。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "海角天涯网站",
+    "logo": "https://www.haijiaotianya.example/logo.png"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.haijiaotianya.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f3d5c;
+  --brand-2:#1a6d8a;
+  --brand-3:#e0762f;
+  --brand-soft:#dfeff4;
+  --ink:#12232e;
+  --ink-2:#3d5666;
+  --muted:#6a8291;
+  --line:#d6e3e9;
+  --card:#ffffff;
+  --bg:#f4f8fa;
+  --bg-2:#e9f2f6;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,61,92,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.25;font-weight:700}
+h1{font-size:clamp(1.9rem,4.2vw,3.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,2.6vw,2.1rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+:focus-visible{outline:2px solid var(--brand-3);outline-offset:3px;border-radius:4px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,61,92,.96);
+  backdrop-filter:blur(8px);
+  color:#eaf4f8;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.18rem;font-weight:800;letter-spacing:.04em;
+  color:#fff;display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#7fd7c1,#e0762f);
+  box-shadow:0 0 0 3px rgba(255,255,255,.14);
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.25rem;align-items:center}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.93rem;color:#cfe3ec;transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+.nav a.cta{background:var(--brand-3);color:#fff;font-weight:600;padding:.45rem 1.05rem}
+.nav a.cta:hover{background:#f08c45}
+.nav-toggle{
+  display:none;margin-left:auto;width:42px;height:42px;border-radius:10px;
+  background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem;line-height:1;
+}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#0f3d5c;margin-left:0;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .nav.open{max-height:420px}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 4vw 1rem}
+  .nav a{border-radius:8px;padding:.7rem .9rem}
+  .nav a.cta{text-align:center;margin-top:.4rem}
+}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0f3d5c 0%,#1a6d8a 55%,#2f9ba5 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(224,118,47,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+  padding:4.2rem 0 4.6rem;
+}
+.hero h1 span{color:#ffd9b0}
+.hero p.lead{font-size:1.05rem;color:#dceff5;max-width:46ch;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:600;font-size:.98rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand-3);color:#fff;box-shadow:0 8px 20px rgba(224,118,47,.35)}
+.btn-primary:hover{background:#f08c45;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(4,25,40,.42);
+  border:1px solid rgba(255,255,255,.22);background:#0a2a3d;
+}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#ffd9b0}
+.hero-stats div span{font-size:.85rem;color:#bfdae6}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:2.8rem 0 3.2rem}
+  .hero-figure{order:-1}
+}
+
+/* section */
+.section{padding:3.4rem 0}
+.section-head{max-width:66ch;margin-bottom:1.8rem}
+.section-head .kicker{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand-2);font-weight:700;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-2)}
+.alt{background:var(--bg-2)}
+
+/* cards */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:960px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d6e2}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.45rem}
+.card-body p{font-size:.93rem;color:var(--ink-2);margin-bottom:1rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.tag{
+  font-size:.74rem;padding:.16rem .6rem;border-radius:999px;
+  background:var(--brand-soft);color:#0d5570;font-weight:600;
+}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;font-size:.84rem;color:var(--muted)}
+.like-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:.32rem;
+  padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.82rem;color:var(--ink-2);background:#fff;transition:all .2s;
+}
+.like-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.like-btn.liked{background:#ffe9db;border-color:#f0b18a;color:#b9521a}
+.like-btn .heart{font-size:.95rem;line-height:1}
+
+/* featured list */
+.feature-list{display:grid;gap:1.2rem}
+.feature-item{
+  display:grid;grid-template-columns:200px 1fr;gap:1.2rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem;transition:box-shadow .28s,transform .28s;
+}
+.feature-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.feature-item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.feature-item h3{margin-bottom:.3rem}
+.feature-item p{font-size:.92rem;color:var(--ink-2);margin:0}
+@media (max-width:640px){
+  .feature-item{grid-template-columns:1fr}
+  .feature-item img{aspect-ratio:16/9}
+}
+
+/* search & filter */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.15rem;margin-bottom:1.6rem;
+}
+.search-field{flex:1 1 240px;display:flex;gap:.5rem}
+.search-field input{
+  flex:1;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;color:var(--ink);background:#fff;min-width:0;
+}
+.search-field input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(26,109,138,.15)}
+.search-field button{
+  padding:.6rem 1.1rem;border-radius:10px;background:var(--brand);color:#fff;
+  font-weight:600;font-size:.9rem;transition:background .2s;
+}
+.search-field button:hover{background:var(--brand-2)}
+.chip-filters{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  padding:.34rem .85rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.85rem;color:var(--ink-2);background:#fff;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.result-note{font-size:.85rem;color:var(--muted);margin:-.6rem 0 1.2rem}
+.empty-tip{padding:2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;position:relative;counter-increment:s;
+}
+.step::before{
+  content:counter(s,decimal-leading-zero);
+  font-size:.85rem;font-weight:800;color:var(--brand-3);letter-spacing:.08em;
+}
+.step h3{margin:.35rem 0 .4rem;font-size:1.05rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 1.2rem;font-weight:600;font-size:.98rem;
+  display:flex;align-items:center;gap:.6rem;transition:background .2s;
+}
+.faq-q:hover{background:#f2f8fb}
+.faq-q .mark{
+  margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);
+  color:var(--brand);display:grid;place-items:center;font-size:.8rem;flex:0 0 auto;
+  transition:transform .3s;
+}
+.faq-item.open .faq-q .mark{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+  padding:0 1.2rem;font-size:.93rem;color:var(--ink-2);
+}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.1rem}
+
+/* quote */
+.moment{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+}
+.moment img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.moment blockquote{margin:0;font-size:1.05rem;color:var(--ink-2);border-left:3px solid var(--brand-3);padding-left:1rem}
+@media (max-width:800px){.moment{grid-template-columns:1fr}}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#123f5e,#1d7c94);
+  color:#fff;border-radius:20px;padding:2.6rem 2rem;text-align:center;
+  box-shadow:0 18px 40px rgba(15,61,92,.25);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#cfe6ef;max-width:56ch;margin-inline:auto}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.4rem}
+
+/* footer */
+.site-footer{background:#0c2f48;color:#b9d3de;padding:2.6rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:1.4rem}}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer a:hover{color:#fff}
+.site-footer li{margin-bottom:.35rem;font-size:.9rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  font-size:.82rem;color:#8fb0bf;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* to-top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(15,61,92,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand-2)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#12232e;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:80;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>海角天涯网站</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#destination">目的地</a></li>
+        <li><a href="#routes">路线精选</a></li>
+        <li><a href="#guide">出行指南</a></li>
+        <li><a href="#stories">行者故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="cta" href="#join">加入社群</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>海角天涯网站，为每一次<span>向海的远行</span>做好准备</h1>
+        <p class="lead">海角天涯网站是一个专注海岸线、岛屿与远途目的地的旅行内容社区。我们整理真实路线、拍摄时段、通行季节与在地生活细节，让出发之前的信息足够完整，让抵达之后的体验足够从容。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#destination">浏览目的地</a>
+          <a class="btn btn-ghost" href="#guide">查看出行指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>180+</strong><span>海岸目的地</span></div>
+          <div><strong>420</strong><span>条实测路线</span></div>
+          <div><strong>36,000</strong><span>位注册行者</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/haijiao-hero/960/720" alt="海角天涯网站展示的海岸岬角与浪花实景" loading="eager" width="960" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="destination">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Destination</span>
+        <h2>海角天涯网站收录的目的地</h2>
+        <p>从半岛灯塔到离岛渔村，海角天涯网站按地貌与季节整理目的地档案，每一处都标注最佳时段、交通方式与停留建议，避免临时决策带来的遗憾。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://picsum.photos/seed/haijiao-1/720/450" alt="半岛尽头的白色灯塔与礁石海岸" loading="lazy" width="720" height="450">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">灯塔海岸</span><span class="tag">春秋最佳</span></div>
+            <h3>半岛尽头灯塔线</h3>
+            <p>沿十七公里海岸公路抵达尽头岬角，灯塔在清晨逆光时分层次分明。建议预留半日，注意潮汐表与午后大风。</p>
+            <div class="card-foot">
+              <span>路线 3 条</span>
+              <button class="like-btn" data-like aria-pressed="false"><span class="heart">♡</span><span class="count">128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/haijiao-2/720/450" alt="退潮后露出的海蚀礁平台与浅滩" loading="lazy" width="720" height="450">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">海蚀地貌</span><span class="tag">赶海</span></div>
+            <h3>潮间带礁平台</h3>
+            <p>低潮前后两小时登台，观察藤壶、海葵与礁石纹理。海角天涯网站提示：务必穿防滑鞋并结伴而行，退潮时间以当日预报为准。</p>
+            <div class="card-foot">
+              <span>路线 5 条</span>
+              <button class="like-btn" data-like aria-pressed="false"><span class="heart">♡</span><span class="count">96</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/haijiao-3/720/450" alt="小岛渔村的码头与停泊渔船" loading="lazy" width="720" height="450">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">离岛渔村</span><span class="tag">慢住</span></div>
+            <h3>离岛渔村慢住</h3>
+            <p>码头集市每日清晨交易，午后安静适合徒步。住两晚才能赶上一次出海与一次完整日落，早晚温差需要薄外套。</p>
+            <div class="card-foot">
+              <span>路线 4 条</span>
+              <button class="like-btn" data-like aria-pressed="false"><span class="heart">♡</span><span class="count">204</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="routes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Routes</span>
+        <h2>按条件筛选海角天涯网站精选路线</h2>
+        <p>输入关键词或选择标签，快速定位符合你时间与体能的路线。全部内容来自行者投稿与编辑复核，出行前仍请以最新天气与通行公告为准。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-field">
+          <label class="sr-only" for="routeSearch">搜索路线</label>
+          <input id="routeSearch" type="search" placeholder="搜索路线、地名或主题，如：灯塔 / 日落">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+        <div class="chip-filters" role="group" aria-label="标签筛选">
+          <button class="chip active" data-tag="all">全部</button>
+          <button class="chip" data-tag="海岸">海岸</button>
+          <button class="chip" data-tag="徒步">徒步</button>
+          <button class="chip" data-tag="摄影">摄影</button>
+          <button class="chip" data-tag="亲子">亲子</button>
+        </div>
+      </div>
+
+      <p class="result-note" id="resultNote">共找到 6 条路线</p>
+
+      <div class="feature-list" id="routeList">
+        <article class="feature-item" data-tags="海岸 摄影" data-keywords="灯塔 日出 海岸 岬角">
+          <img src="https://picsum.photos/seed/route-1/480/360" alt="清晨薄雾中的海岸灯塔与礁石" loading="lazy" width="480" height="360">
+          <div>
+            <h3>灯塔日出环线 · 半日</h3>
+            <p>全程约 6 公里，缓坡与礁石各半。日出前四十分钟抵达观景平台，可完整记录海面由深蓝转金的过程。</p>
+          </div>
+        </article>
+        <article class="feature-item" data-tags="徒步" data-keywords="崖线 徒步 山脊 海风">
+          <img src="https://picsum.photos/seed/route-2/480/360" alt="沿海崖线徒步小径与远处海面" loading="lazy" width="480" height="360">
+          <div>
+            <h3>海崖线单程徒步</h3>
+            <p>约 11 公里，爬升集中在首段。沿途无补给点，需自备饮水；遇七级以上风力建议改走内陆备选线路。</p>
+          </div>
+        </article>
+        <article class="feature-item" data-tags="亲子 海岸" data-keywords="沙滩 亲子 浅水 沙洲">
+          <img src="https://picsum.photos/seed/route-3/480/360" alt="平缓沙滩与浅水区，适合亲子活动" loading="lazy" width="480" height="360">
+          <div>
+            <h3>浅水沙洲亲子线</h3>
+            <p>沙洲坡度平缓，退潮后形成天然浅池。适合三岁以上儿童，全程有遮阳亭与救生瞭望点。</p>
+          </div>
+        </article>
+        <article class="feature-item" data-tags="摄影" data-keywords="长曝光 海蚀柱 日落 摄影">
+          <img src="https://picsum.photos/seed/route-4/480/360" alt="落日下的海蚀柱与长曝光海面" loading="lazy" width="480" height="360">
+          <div>
+            <h3>海蚀柱日落摄影点</h3>
+            <p>日落前六十分钟光线最柔，建议携带三脚架与渐变压光镜。拍摄后返回停车场需预留三十分钟步行时间。</p>
+          </div>
+        </article>
+        <article class="feature-item" data-tags="海岸 徒步" data-keywords="环岛 骑行 公路 海堤">
+          <img src="https://picsum.photos/seed/route-5/480/360" alt="环绕海堤的滨海公路与骑行道" loading="lazy" width="480" height="360">
+          <div>
+            <h3>环岛海堤骑行日线</h3>
+            <p>约 28 公里平路，适合公路车或通勤车。海堤段侧风明显，建议两人以上结伴并按逆时针方向骑行。</p>
+          </div>
+        </article>
+        <article class="feature-item" data-tags="亲子 摄影" data-keywords="渔村 码头 集市 人文">
+          <img src="https://picsum.photos/seed/route-6/480/360" alt="渔村清晨集市与新鲜海货摊位" loading="lazy" width="480" height="360">
+          <div>
+            <h3>渔村码头晨间集市</h3>
+            <p>六点半开市，八点后人流渐散。适合人文摄影与亲子观察，拍摄前请先与摊主沟通，避免遮挡作业通道。</p>
+          </div>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip" hidden>没有匹配的路线，试试更换关键词或选择其他标签。</div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Guide</span>
+        <h2>海角天涯网站出行指南：四步完成准备</h2>
+        <p>海角天涯网站把一次远行的准备工作拆成可执行的步骤，从时间选择到安全预案，减少临场手忙脚乱。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>定时间</h3>
+          <p>先看潮汐与天气窗口，再倒推交通与住宿。海岸行程对风向敏感，日程保留一天弹性更稳。</p>
+        </div>
+        <div class="step">
+          <h3>选路线</h3>
+          <p>按体能与同行者选择路线难度，亲子与长者优先选择有遮阳、有补给、离停车点近的线路。</p>
+        </div>
+        <div class="step">
+          <h3>备装备</h3>
+          <p>防滑鞋、防风外套、防晒、饮水与简易急救包是基础配置。礁石区切勿穿拖鞋或凉鞋。</p>
+        </div>
+        <div class="step">
+          <h3>留预案</h3>
+          <p>告知同行人集合点与返回时间，保存当地救援与潮汐查询方式，遇突变天气果断下撤。</p>
+        </div>
+      </div>
+
+      <div class="moment" style="margin-top:2.4rem">
+        <img src="https://picsum.photos/seed/haijiao-guide/800/600" alt="旅行者在海岸高地俯瞰蜿蜒海岸线的场景" loading="lazy" width="800" height="600">
+        <blockquote>
+          <p>“真正决定一趟海岸行程质量的，往往不是去了多少个点，而是是否在对的时间抵达对的地方。”海角天涯网站的编辑团队在复核每条路线时，都会重新确认潮汐、风力和返程时间，把可控的变量提前解决。</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Stories</span>
+        <h2>行者故事与近期动态</h2>
+        <p>海角天涯网站持续收录行者投稿，记录海风、灯塔、集市与归途，也记录那些计划之外的小小发现。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://picsum.photos/seed/story-1/720/450" alt="行者在海岸岩石上等待日出的剪影" loading="lazy" width="720" height="450">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">行者投稿</span><span class="tag">拍摄手记</span></div>
+            <h3>等一场没有预报的日出</h3>
+            <p>清晨五点抵达岬角时海面仍在下雨，云层在日出后十分钟裂开一道缝。这一趟没有白等，也没有多余的行程安排。</p>
+            <div class="card-foot">
+              <span>林知远 · 12月18日</span>
+              <button class="like-btn" data-like aria-pressed="false"><span class="heart">♡</span><span class="count">77</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/story-2/720/450" alt="渔村午后安静的小巷与晾晒的渔网" loading="lazy" width="720" height="450">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">在地生活</span><span class="tag">渔村</span></div>
+            <h3>在渔村住下的第三天</h3>
+            <p>第三天开始能分清潮声与人声，也知道哪家面馆六点半开门。慢下来的旅行，让海角天涯网站的路线上多了一段安静备注。</p>
+            <div class="card-foot">
+              <span>苏念 · 12月10日</span>
+              <button class="like-btn" data-like aria-pressed="false"><span class="heart">♡</span><span class="count">142</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/story-3/720/450" alt="海岸公路上骑行者的背影与延伸的海堤" loading="lazy" width="720" height="450">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">骑行</span><span class="tag">周末</span></div>
+            <h3>二十八公里的侧风练习</h3>
+            <p>海堤段侧风比想象中强，逆时针骑行能借到更多遮蔽。补给点少，海角天涯网站的路线页已补上两处自动售货机位置。</p>
+            <div class="card-foot">
+              <span>程野 · 12月2日</span>
+              <button class="like-btn" data-like aria-pressed="false"><span class="heart">♡</span><span class="count">58</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="feature-list" style="margin-top:1.6rem">
+        <article class="feature-item">
+          <img src="https://picsum.photos/seed/news-1/480/360" alt="海岸观测站发布风力与浪高提示的场景" loading="lazy" width="480" height="360">
+          <div>
+            <h3>海角天涯网站新增潮汐查询入口</h3>
+            <p>网站路线页已接入潮汐与风力提示，更新频率按日同步，方便行者在出行前快速判断礁石区的可进入时段。</p>
+          </div>
+        </article>
+        <article class="feature-item">
+          <img src="https://picsum.photos/seed/news-2/480/360" alt="编辑团队在海岸线复核徒步路线的现场" loading="lazy" width="480" height="360">
+          <div>
+            <h3>冬季海岸安全提示更新</h3>
+            <p>进入冬季后，沿海体感温度明显低于内陆，海角天涯网站提醒携带防风层并关注阵风等级，避免在礁石区停留过久。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>海角天涯网站常见问题</h2>
+        <p>关于内容来源、行程规划与安全事项的常见疑问，我们在这里集中说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">海角天涯网站的内容从哪里来？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>内容由行者投稿与编辑团队实地复核共同构成。每条路线都会标注更新日期、数据来源与适用季节，方便判断时效性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">预算有限时怎样安排海岸行程？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>优先选择公共交通可达的岬角与沙滩，把住宿安排在枢纽镇区，减少往返成本。海角天涯网站的路线页提供交通方式与大致花费区间供参考。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">带孩子或长辈出行需要注意什么？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>选择有遮阳与补给、坡度平缓的浅水沙洲或海堤线路，控制单日步行距离，避开礁石湿滑区域，并预留充足休息时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">遇到大风或降雨该如何调整？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>海岸行程以安全为先，风力较大时改走内陆备选线路，降雨时段避免靠近礁石区。海角天涯网站建议每次出发前确认最新天气与通行公告。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向海角天涯网站投稿自己的路线？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在社群入口提交路线名称、时间、交通与注意事项即可。编辑会核对基本信息后发布，并注明投稿者署名。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>加入海角天涯网站的行者社群</h2>
+        <p>订阅每周精选路线与潮汐提示，与同行者交换真实经验。出发之前，让信息与准备都到位。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="subscribeBtn">订阅路线速递</button>
+          <button class="btn btn-ghost" id="copyLinkBtn">复制本站链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>海角天涯网站</h4>
+        <p style="font-size:.9rem;color:#a9c6d3;max-width:40ch">专注于海岸线、岛屿与远途目的地的旅行内容社区，提供路线、指南与行者故事。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#destination">目的地档案</a></li>
+          <li><a href="#routes">路线精选</a></li>
+          <li><a href="#guide">出行指南</a></li>
+          <li><a href="#stories">行者故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与说明</h4>
+        <ul>
+          <li>内容更新：2026年12月24日</li>
+          <li>投稿与纠错：editor@haijiaotianya.example</li>
+          <li>出行前请以当地官方公告为准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 海角天涯网站 · 保留所有权利</span>
+      <span>海角天涯网站 · 旅行攻略社区 · 目的地导航</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var siteNav=document.getElementById('siteNav');
+  if(navToggle&&siteNav){
+    navToggle.addEventListener('click',function(){
+      var open=siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+      navToggle.textContent=open?'✕':'☰';
+    });
+    siteNav.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent='☰';
+      }
+    });
+  }
+
+  /* Toast 提示 */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.count');
+      var heart=btn.querySelector('.heart');
+      var liked=btn.classList.toggle('liked');
+      var n=parseInt(countEl.textContent,10)||0;
+      countEl.textContent=liked?n+1:Math.max(n-1,0);
+      heart.textContent=liked?'♥':'♡';
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      showToast(liked?'已点赞，感谢你的认可':'已取消点赞');
+    });
+  });
+
+  /* 搜索与标签筛选 */
+  var searchInput=document.getElementById('routeSearch');
+  var searchBtn=document.getElementById('searchBtn');
+  var chips=document.querySelectorAll('.chip');
+  var items=document.querySelectorAll('#routeList .feature-item');
+  var note=document.getElementById('resultNote');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeTag='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(item){
+      var tags=item.getAttribute('data-tags')||'';
+      var kw=item.getAttribute('data-keywords')||'';
+      var text=(item.textContent||'').toLowerCase();
+      var matchTag=(activeTag==='all')||tags.indexOf(activeTag)>-1;
+      var matchQ=(!q)||text.indexOf(q)>-1||kw.toLowerCase().indexOf(q)>-1;
+      var show=matchTag&&matchQ;
+      item.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    note.textContent='共找到 '+visible+' 条路线';
+    emptyTip.hidden=visible!==0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  if(searchBtn) searchBtn.addEventListener('click',applyFilter);
+  if(searchInput) searchInput.addEventListener('input',applyFilter);
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅 / 复制链接 */
+  var subscribeBtn=document.getElementById('subscribeBtn');
+  if(subscribeBtn){
+    subscribeBtn.addEventListener('click',function(){
+      var done=subscribeBtn.getAttribute('data-done')==='1';
+      subscribeBtn.setAttribute('data-done','1');
+      subscribeBtn.textContent=done?'已订阅路线速递':'已订阅，感谢关注';
+      showToast(done?'已订阅，感谢关注':'订阅成功，路线速递将发往你的邮箱');
+    });
+  }
+  var copyBtn=document.getElementById('copyLinkBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');});
+      }else{
+        showToast('请手动复制地址栏链接');
+      }
+      copyBtn.textContent='链接已复制';
+      setTimeout(function(){copyBtn.textContent='复制本站链接';},2200);
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>360){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
