@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51nod社区平台_算法竞赛学习交流社区_51nod刷题成长平台</title>
+<meta name="description" content="51nod社区平台是面向算法学习者的竞赛编程交流社区，提供题库练习、题解讨论、赛事资讯与成长路径，助力程序员高效刷题进阶。">
+<meta name="keywords" content="51nod社区平台,算法竞赛,题库,题解,刷题,编程学习社区">
+<meta name="theme-color" content="#1f5eff">
+<link rel="canonical" href="https://www.51nod-community.example/">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5eff;
+  --brand-dark:#1235a8;
+  --brand-soft:#e8efff;
+  --accent:#00b8a9;
+  --ink:#161b2b;
+  --ink-2:#3c4356;
+  --ink-3:#6d7386;
+  --line:#e3e7f1;
+  --bg:#f7f9fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(24,38,90,.08);
+  --shadow-hover:0 18px 42px rgba(24,38,90,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink-2);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.45vw + .78rem,1.05rem);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{color:var(--ink);line-height:1.3;margin:0 0 .5em}
+h2{font-size:clamp(1.35rem,1.6vw + .8rem,1.95rem)}
+h3{font-size:clamp(1.02rem,.6vw + .85rem,1.22rem)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;z-index:99;border-radius:8px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,249,253,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.16rem;color:var(--ink);letter-spacing:.2px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(31,94,255,.32);
+}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:.5rem .8rem;cursor:pointer;color:var(--ink);font-size:.95rem;
+}
+.nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.nav a{
+  color:var(--ink-2);padding:.5rem .8rem;border-radius:9px;font-size:.96rem;
+  transition:background .22s,color .22s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav .cta{
+  margin-left:.4rem;background:var(--brand);color:#fff;font-weight:600;
+  box-shadow:0 6px 16px rgba(31,94,255,.26);
+}
+.nav .cta:hover{background:var(--brand-dark);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(90vw 60vw at 88% -10%,rgba(0,184,169,.20),transparent 60%),
+    radial-gradient(70vw 50vw at 6% 6%,rgba(31,94,255,.20),transparent 62%),
+    linear-gradient(180deg,#fdfeff,var(--bg));
+  padding:clamp(2.4rem,5vw,4.4rem) 0 clamp(2.2rem,4vw,3.6rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.6rem,3vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--brand-soft);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;
+  border:1px solid rgba(31,94,255,.18);
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(1.7rem,3.2vw + .7rem,2.9rem);letter-spacing:-.5px}
+.hero h1 span{color:var(--brand)}
+.hero-lead{font-size:1.02rem;color:var(--ink-2);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.4rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1.6px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(31,94,255,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;padding-top:1.3rem;border-top:1px dashed var(--line)}
+.stat b{display:block;font-size:1.4rem;color:var(--ink);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-3)}
+.hero-visual{
+  background:#fff;border-radius:22px;padding:.8rem;box-shadow:var(--shadow);
+  border:1px solid var(--line);transform:rotate(-1.2deg);
+}
+.hero-visual img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-visual figure{margin:0;position:relative}
+.hero-visual figcaption{
+  position:absolute;left:14px;bottom:14px;right:14px;
+  background:rgba(18,27,54,.72);color:#fff;font-size:.82rem;padding:.55rem .8rem;border-radius:11px;
+  backdrop-filter:blur(6px);
+}
+
+/* Sections */
+section{padding:clamp(2.4rem,4.6vw,4rem) 0}
+.sec-head{max-width:64ch;margin-bottom:2rem}
+.sec-head .tag{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:1.4px;text-transform:uppercase}
+.sec-head h2{margin-top:.35rem}
+.sec-head p{margin-bottom:0;color:var(--ink-2)}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+.grid{display:grid;gap:clamp(1rem,1.8vw,1.5rem)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:rgba(31,94,255,.35)}
+.card h3{margin-bottom:.4rem}
+.card p{font-size:.94rem;color:var(--ink-3);margin-bottom:.8rem}
+.badge{
+  display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-soft);border-radius:8px;padding:.18rem .55rem;margin-bottom:.6rem;
+}
+.badge.teal{color:#04695f;background:#e2f7f4}
+
+.feature-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(135deg,var(--brand-soft),#e2f7f4);color:var(--brand-dark);margin-bottom:.7rem;
+}
+
+/* Filter */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .9rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(31,94,255,.24)}
+.search-box{display:flex;gap:.5rem;align-items:center}
+.search-box input{
+  padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.92rem;
+  min-width:min(240px,60vw);color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:2px solid rgba(31,94,255,.18)}
+.result-tip{font-size:.86rem;color:var(--ink-3);margin-bottom:1rem}
+.card-meta{display:flex;gap:.9rem;font-size:.82rem;color:var(--ink-3);flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.3rem}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.3rem .7rem;
+  font-size:.83rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;
+  transition:all .2s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini.liked{background:#fff0f3;border-color:#ffb3c2;color:#c81e4a;font-weight:700}
+.mini.saved{background:#eefaf5;border-color:#8fe0c4;color:#0a7d5d;font-weight:700}
+.empty{padding:2.4rem;text-align:center;color:var(--ink-3);border:1px dashed var(--line);border-radius:var(--radius);background:#fff;grid-column:1/-1}
+
+/* Path timeline */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  position:relative;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.7rem;
+}
+.step h3{font-size:1.02rem}
+.step p{font-size:.9rem;color:var(--ink-3);margin-bottom:0}
+
+/* News */
+.news-item{
+  display:flex;gap:1rem;align-items:flex-start;padding:1rem;border:1px solid var(--line);
+  border-radius:14px;background:#fff;transition:border-color .2s,background .2s;
+}
+.news-item:hover{border-color:rgba(31,94,255,.4);background:#fbfdff}
+.news-date{
+  flex:0 0 auto;width:62px;text-align:center;border-radius:11px;background:var(--brand-soft);
+  color:var(--brand-dark);padding:.45rem 0;font-weight:800;font-size:.78rem;line-height:1.35;
+}
+.news-item p{margin:0;font-size:.93rem}
+.news-item strong{color:var(--ink);display:block;font-size:.98rem;margin-bottom:.15rem}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:900px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.qa summary{
+  cursor:pointer;padding:.95rem 1.1rem;font-weight:700;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"＋";color:var(--brand);font-weight:800;font-size:1.1rem;transition:transform .2s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa[open] summary{background:#fbfdff;border-bottom:1px solid var(--line)}
+.qa .qa-body{padding:.95rem 1.1rem 1.1rem;font-size:.94rem;color:var(--ink-2)}
+.qa .qa-body p{margin-bottom:.5rem}
+.qa .qa-body p:last-child{margin-bottom:0}
+
+/* Quote / CTA band */
+.band{
+  background:linear-gradient(120deg,var(--brand),#2f7bff 55%,var(--accent));
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,3.4vw,2.8rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.5rem;align-items:center;
+  box-shadow:0 20px 50px rgba(31,94,255,.28);
+}
+.band h2{color:#fff}
+.band p{color:rgba(255,255,255,.9);margin-bottom:0}
+.band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.band .btn-ghost:hover{background:#fff;color:var(--brand-dark)}
+
+/* Footer */
+.site-footer{background:#0f1730;color:#b9c2da;padding:clamp(2.2rem,4vw,3rem) 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#b9c2da;font-size:.92rem}
+.site-footer a:hover{color:#fff}
+.site-footer li{margin-bottom:.4rem}
+.footer-brand .logo{color:#fff}
+.footer-brand p{color:#93a0c0;font-size:.9rem;margin-top:.7rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#7f8bab;
+}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#101a35;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 14px 34px rgba(10,18,40,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,19,40,.55);display:none;place-items:center;padding:1.2rem;z-index:130;
+}
+.modal-mask.open{display:grid}
+.modal{
+  background:#fff;border-radius:18px;padding:1.6rem;max-width:500px;width:100%;
+  box-shadow:0 26px 60px rgba(10,18,40,.32);animation:pop .22s ease-out;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin-bottom:.5rem}
+.modal p{font-size:.93rem;color:var(--ink-2)}
+.modal label{display:block;font-size:.86rem;color:var(--ink-3);margin:.7rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;
+  font-family:inherit;color:var(--ink);
+}
+.modal textarea{min-height:96px;resize:vertical}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 12px 28px rgba(31,94,255,.36);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:110;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{transform:none;order:-1}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 4vw 1rem;gap:.2rem;
+    box-shadow:0 16px 30px rgba(20,32,70,.1);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem}
+  .nav .cta{margin-left:0;text-align:center}
+  .header-inner{position:relative}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box input{min-width:0;width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .news-item{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="51nod社区平台 首页">
+      <span class="logo-mark" aria-hidden="true">51</span>
+      51nod社区平台
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#features">平台能力</a>
+      <a href="#collections">题单社区</a>
+      <a href="#path">成长路径</a>
+      <a href="#news">动态资讯</a>
+      <a href="#faq">常见问题</a>
+      <a class="cta" href="#join">加入社区</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">算法竞赛 · 题库 · 题解 · 学习社区</span>
+        <h1 id="hero-title">51nod社区平台，让每一次<span>刷题</span>都有回响</h1>
+        <p class="hero-lead">51nod社区平台聚合高质量算法题目、清晰题解与真实交流氛围，为算法竞赛学习者提供从入门到进阶的完整成长支持。无论你在校学生、准备面试的开发者，还是热爱算法的爱好者，都能在这里找到同频伙伴与可执行的训练节奏。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#collections">浏览题单社区</a>
+          <a class="btn btn-ghost" href="#join">免费加入学习</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>18,600+</b><span>可练习题目</span></div>
+          <div class="stat"><b>42 万</b><span>题解与讨论</span></div>
+          <div class="stat"><b>92%</b><span>成员坚持训练超 30 天</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1200&q=70"
+               width="1200" height="900" loading="eager"
+               alt="51nod社区平台学习者在电脑前进行算法竞赛题目训练">
+          <figcaption>每日一道题，配合题解复盘，让算法思维稳定生长</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Platform</span>
+        <h2 id="features-title">51nod社区平台提供什么</h2>
+        <p>平台把“做不出题”与“看不懂题解”这两个最常见的卡点拆开处理，用题库训练、题解交流与阶段挑战三条线并行推进，让刷题不再孤军奋战。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="feature-icon" aria-hidden="true">📚</div>
+          <span class="badge">系统题库</span>
+          <h3>分层题库与专题训练</h3>
+          <p>从基础语法、排序与二分，到图论、动态规划、字符串和计算几何，题目按难度与知识点双维度组织，配合章节练习，避免无序刷题带来的挫败感。</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" aria-hidden="true">💬</div>
+          <span class="badge teal">题解社区</span>
+          <h3>题解评审与讨论氛围</h3>
+          <p>每道题下都有结构化题解区，作者可以补充思路与复杂度分析，其他成员可点赞、收藏并追问细节，优质题解会被推荐到首页，帮助更多人少走弯路。</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" aria-hidden="true">🏆</div>
+          <span class="badge">赛事训练</span>
+          <h3>模拟赛与阶段挑战</h3>
+          <p>平台定期组织限时模拟赛与周赛，赛后自动生成难度曲线与通过率报告，方便成员定位自己的薄弱环节，并在下一次练习中有针对性地补强。</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" aria-hidden="true">🧭</div>
+          <span class="badge teal">成长档案</span>
+          <h3>个人训练数据可视化</h3>
+          <p>提交记录、连续打卡、知识点覆盖与解题耗时都被纳入成长档案，成员可以清楚看到三个月前的自己与现在的差距，让坚持变得有据可依。</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" aria-hidden="true">🤝</div>
+          <span class="badge">学习小组</span>
+          <h3>小组共学与打卡闭环</h3>
+          <p>成员可以按目标组队，设置共同题单与每周目标，小组内互相查看进度与思路分享，形成稳定的学习节奏，特别适合准备竞赛与笔试的同学。</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" aria-hidden="true">🧩</div>
+          <span class="badge teal">代码工具</span>
+          <h3>在线评测与调试辅助</h3>
+          <p>内置多语言提交环境，支持常见编译错误提示、样例对比与运行时间分析，帮助成员把注意力集中在算法设计本身，而不是环境配置的细枝末节。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections" class="alt" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Collections</span>
+        <h2 id="collections-title">题单社区：正在被刷的那些题</h2>
+        <p>下面的题单由社区成员与教练共同整理，按主题与阶段分类。你可以用标签筛选，也可以直接搜索关键词，找到最适合当前水平的那一组练习。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chipGroup" role="group" aria-label="题单标签筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="入门">入门</button>
+          <button class="chip" data-filter="图论">图论</button>
+          <button class="chip" data-filter="动态规划">动态规划</button>
+          <button class="chip" data-filter="字符串">字符串</button>
+          <button class="chip" data-filter="数学">数学</button>
+        </div>
+        <div class="search-box">
+          <label class="skip" for="searchInput">搜索题单</label>
+          <input id="searchInput" type="search" placeholder="搜索题单，如：二分、DP…" autocomplete="off">
+        </div>
+      </div>
+      <p class="result-tip" id="resultTip" aria-live="polite">共展示 6 个题单</p>
+
+      <div class="grid g3" id="cardGrid">
+        <article class="card" data-tags="入门 数学">
+          <span class="badge">入门 · 数学</span>
+          <h3>数论基础三十题</h3>
+          <p>从整除、同余到质因数分解与快速幂，循序构建数论直觉。题解区配有手写推导过程，适合第一次接触数学题的成员。</p>
+          <div class="card-meta"><span>32 题</span><span>平均通过率 61%</span><span>预计 6 小时</span></div>
+          <div class="card-actions">
+            <button class="mini like-btn" type="button" data-count="128">👍 <span>128</span></button>
+            <button class="mini save-btn" type="button">☆ 收藏</button>
+            <button class="mini copy-btn" type="button" data-link="#collections">🔗 复制</button>
+          </div>
+        </article>
+
+        <article class="card" data-tags="图论">
+          <span class="badge teal">图论</span>
+          <h3>最短路与生成树专题</h3>
+          <p>覆盖 Dijkstra、Bellman-Ford、SPFA 与 Kruskal，配合网格最短路与负环判断的经典变形题，训练建模能力。</p>
+          <div class="card-meta"><span>28 题</span><span>平均通过率 48%</span><span>预计 9 小时</span></div>
+          <div class="card-actions">
+            <button class="mini like-btn" type="button" data-count="214">👍 <span>214</span></button>
+            <button class="mini save-btn" type="button">☆ 收藏</button>
+            <button class="mini copy-btn" type="button" data-link="#collections">🔗 复制</button>
+          </div>
+        </article>
+
+        <article class="card" data-tags="动态规划">
+          <span class="badge">动态规划</span>
+          <h3>背包与区间 DP 进阶</h3>
+          <p>从 01 背包、完全背包过渡到区间合并与状态压缩，每道题都给出状态定义与转移的思考顺序，减少“看得懂写不出”的困境。</p>
+          <div class="card-meta"><span>35 题</span><span>平均通过率 43%</span><span>预计 12 小时</span></div>
+          <div class="card-actions">
+            <button class="mini like-btn" type="button" data-count="301">👍 <span>301</span></button>
+            <button class="mini save-btn" type="button">☆ 收藏</button>
+            <button class="mini copy-btn" type="button" data-link="#collections">🔗 复制</button>
+          </div>
+        </article>
+
+        <article class="card" data-tags="字符串">
+          <span class="badge teal">字符串</span>
+          <h3>字符串匹配与自动机</h3>
+          <p>KMP、Trie、AC 自动机与哈希冲突处理一网打尽，题材贴近真实笔试中的关键词统计与模式匹配场景。</p>
+          <div class="card-meta"><span>24 题</span><span>平均通过率 52%</span><span>预计 7 小时</span></div>
+          <div class="card-actions">
+            <button class="mini like-btn" type="button" data-count="176">👍 <span>176</span></button>
+            <button class="mini save-btn" type="button">☆ 收藏</button>
+            <button class="mini copy-btn" type="button" data-link="#collections">🔗 复制</button>
+          </div>
+        </article>
+
+        <article class="card" data-tags="入门">
+          <span class="badge">入门</span>
+          <h3>新手第一周热身题单</h3>
+          <p>面向刚接触算法竞赛的成员，覆盖输入输出、循环、数组、排序与简单贪心，每题配三行思路提示，帮助顺利起步。</p>
+          <div class="card-meta"><span>22 题</span><span>平均通过率 78%</span><span>预计 4 小时</span></div>
+          <div class="card-actions">
+            <button class="mini like-btn" type="button" data-count="402">👍 <span>402</span></button>
+            <button class="mini save-btn" type="button">☆ 收藏</button>
+            <button class="mini copy-btn" type="button" data-link="#collections">🔗 复制</button>
+          </div>
+        </article>
+
+        <article class="card" data-tags="数学 动态规划">
+          <span class="badge teal">数学 · DP</span>
+          <h3>组合计数与概率期望</h3>
+          <p>探讨排列组合、容斥与期望线性性在计数类题目中的组合应用，适合准备区域赛与高难度笔试的成员冲刺。</p>
+          <div class="card-meta"><span>26 题</span><span>平均通过率 37%</span><span>预计 10 小时</span></div>
+          <div class="card-actions">
+            <button class="mini like-btn" type="button" data-count="259">👍 <span>259</span></button>
+            <button class="mini save-btn" type="button">☆ 收藏</button>
+            <button class="mini copy-btn" type="button" data-link="#collections">🔗 复制</button>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyBox" hidden>没有找到匹配的题单，试着换个关键词，或点击“全部”重新查看。</div>
+    </div>
+  </section>
+
+  <section id="path" aria-labelledby="path-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Roadmap</span>
+        <h2 id="path-title">在51nod社区平台的四段成长路径</h2>
+        <p>很多成员的问题不是不努力，而是不知道下一步该练什么。平台把常见的学习轨迹拆成四段，你可以对照自己的位置，挑选当前阶段对应的题单。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>打底：写出正确的程序</h3>
+          <p>聚焦语法熟练度、边界处理与调试习惯。完成入门题单后，成员通常能独立完成中等难度的模拟与枚举题。</p>
+        </article>
+        <article class="step">
+          <h3>建模：把题意翻译成结构</h3>
+          <p>开始接触贪心、二分与基础图论，重点训练“看到题面就能联想到模型”的能力，题解区常见多种建模思路对比。</p>
+        </article>
+        <article class="step">
+          <h3>强化：专题突破与短板补齐</h3>
+          <p>动态规划、字符串与数学被拆成专题集中攻克，配合模拟赛的通过率报告，定位真正的弱项并安排复刷。</p>
+        </article>
+        <article class="step">
+          <h3>冲刺：限时赛与复盘节奏</h3>
+          <p>进入每周主题挑战，练习赛场时间分配与代码压力测试，赛后用结构化复盘模板沉淀可复用的解题套路。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Updates</span>
+        <h2 id="news-title">社区动态与近期更新</h2>
+        <p>题目补充、题单维护与赛事安排都会在这里同步，成员可以据此安排自己的训练计划。</p>
+      </div>
+      <div class="grid g2">
+        <div class="news-item">
+          <div class="news-date">12<br>18</div>
+          <div>
+            <strong>图论专题题单完成第二轮校验</strong>
+            <p>新增 6 道网格最短路变形题，并对旧题描述中的歧义表述做了修订，题解区同步补充了两种实现模板。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">12<br>14</div>
+          <div>
+            <strong>冬季模拟赛报名开放</strong>
+            <p>为期两周的冬季模拟赛开始接受报名，分新手组与进阶组，赛后提供逐题通过率与知识点分布报告。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">12<br>09</div>
+          <div>
+            <strong>题解评审标准小幅调整</strong>
+            <p>优质题解推荐将同时参考复杂度说明完整度与代码可读性，鼓励作者补充边界用例，减少只剩一段裸代码的题解。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">12<br>03</div>
+          <div>
+            <strong>个人成长档案新增连续打卡曲线</strong>
+            <p>训练数据面板增加近 90 天的打卡与解题量曲线，并支持按知识点查看完成进度，便于成员安排下阶段目标。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faq-title">关于51nod社区平台的常见问题</h2>
+        <p>这些是在社区里被问得最多的问题，如果你还有其他疑问，可以在加入后于讨论区提出。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>完全没有算法基础，适合加入吗？</summary>
+          <div class="qa-body">
+            <p>适合。平台准备了“新手第一周热身题单”，题目难度从输入输出开始，每题都附带最少三行思路提示。刚开始不必追求速度，按题单顺序完成第一篇即可。</p>
+            <p>需要提醒的是，入门阶段最容易出现的问题是跳过简单题直接啃难题，建议先把基础题单完整刷完再往上走。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>题解看不懂的时候该怎么办？</summary>
+          <div class="qa-body">
+            <p>可以在题解下方追问具体步骤，作者与社区成员通常会在当天回复。也可以切换到“思路对比”视图，查看同一道题的不同建模方式。</p>
+            <p>如果多个题解都无法理解，建议先降低难度补前置知识，平台会在题解中标注所需的前置专题。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>模拟赛成绩不好会影响个人档案吗？</summary>
+          <div class="qa-body">
+            <p>不会。模拟赛的数据只用于生成个人复盘报告，不作为公开排名展示。成长档案展示的是提交曲线与知识点覆盖率，目的在于帮助你看清自己的进步节奏。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>没有固定时间，可以按自己的节奏学吗？</summary>
+          <div class="qa-body">
+            <p>可以。题单不设截止时间，只有模拟赛有明确赛程。你可以随时暂停、随时继续，平台会保存你的提交记录与收藏题单，重新登录后可以接着练习。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 id="join-title">现在加入51nod社区平台，把计划变成成绩</h2>
+          <p>选一个适合自己的题单，绑定每周目标，在讨论区找到同频的伙伴。算法能力的提升从来没有捷径，但可以让过程更清晰、更有反馈。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7rem">
+          <a class="btn btn-ghost" href="#collections">挑一个题单开始</a>
+          <a class="btn btn-ghost" href="#features">了解平台能力</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">51</span> 51nod社区平台</a>
+        <p>面向算法竞赛学习者的题库练习与交流社区，用清晰的路径与可信的反馈，陪伴每一位成员持续刷题、持续进步。</p>
+      </div>
+      <div>
+        <h3>平台</h3>
+        <ul>
+          <li><a href="#features">平台能力</a></li>
+          <li><a href="#collections">题单社区</a></li>
+          <li><a href="#path">成长路径</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <ul>
+          <li><a href="#news">社区动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">加入社区</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>合作邮箱：contact@51nod-community.cn</li>
+          <li>社区值班：每日 10:00 - 22:00</li>
+          <li><button class="mini" type="button" id="reportBtn">提交问题反馈</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51nod社区平台 · 算法竞赛学习交流社区</span>
+      <span>关键词：51nod社区平台 | 算法竞赛 | 题库练习 | 题解交流</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="feedbackMask" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="modal">
+    <h3 id="feedbackTitle">提交问题反馈</h3>
+    <p>请描述你在使用51nod社区平台过程中遇到的问题，我们会尽快跟进处理。</p>
+    <label for="fbTopic">反馈类型</label>
+    <input id="fbTopic" type="text" placeholder="例如：题单链接失效、题解内容有误">
+    <label for="fbText">详细说明</label>
+    <textarea id="fbText" placeholder="请尽量说明出现问题的题单名称或页面位置"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="fbCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="fbSubmit">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"51nod社区平台",
+      "url":"https://www.51nod-community.example/",
+      "description":"面向算法竞赛学习者的题库练习与题解交流社区。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"51nod社区平台",
+      "url":"https://www.51nod-community.example/",
+      "email":"contact@51nod-community.cn",
+      "description":"51nod社区平台提供分层题库、题解社区、模拟赛与成长档案，帮助成员系统学习算法。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"完全没有算法基础，适合加入吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"适合，平台提供从输入输出开始的新手热身题单，每题附思路提示。"}
+        },
+        {
+          "@type":"Question",
+          "name":"题解看不懂的时候该怎么办？",
+          "acceptedAnswer":{"@type":"Answer","text":"可在题解下追问，或切换思路对比视图，并补足平台标注的前置专题。"}
+        },
+        {
+          "@type":"Question",
+          "name":"模拟赛成绩不好会影响个人档案吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"不会，模拟赛数据仅用于生成个人复盘报告，不作公开排名。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 题单筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid > .card'));
+  var searchInput = document.getElementById('searchInput');
+  var resultTip = document.getElementById('resultTip');
+  var emptyBox = document.getElementById('emptyBox');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var text = card.textContent.toLowerCase();
+      var matchTag = currentFilter === 'all' || tags.indexOf(currentFilter) !== -1;
+      var matchKw = kw === '' || text.indexOf(kw) !== -1;
+      var show = matchTag && matchKw;
+      card.hidden = !show;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultTip.textContent = '共展示 ' + visible + ' 个题单';
+    emptyBox.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞、收藏、复制 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.like-btn, .save-btn, .copy-btn');
+    if(!btn) return;
+
+    if(btn.classList.contains('like-btn')){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = base;
+        showToast('已取消点赞');
+      }else{
+        btn.classList.add('liked');
+        span.textContent = base + 1;
+        showToast('已点赞，感谢你的认可');
+      }
+      return;
+    }
+
+    if(btn.classList.contains('save-btn')){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏该题单');
+      }
+      return;
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var link = location.origin + location.pathname + btn.getAttribute('data-link');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('题单链接已复制');
+        }, function(){
+          showToast('复制失败，请手动复制地址');
+        });
+      }else{
+        showToast('当前浏览器不支持自动复制，请手动复制地址');
+      }
+    }
+  });
+
+  /* 返回顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 反馈弹窗 */
+  var mask = document.getElementById('feedbackMask');
+  var reportBtn = document.getElementById('reportBtn');
+  var fbCancel = document.getElementById('fbCancel');
+  var fbSubmit = document.getElementById('fbSubmit');
+  function openModal(){ mask.classList.add('open'); document.getElementById('fbTopic').focus(); }
+  function closeModal(){ mask.classList.remove('open'); }
+  reportBtn.addEventListener('click', openModal);
+  fbCancel.addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mask.classList.contains('open')) closeModal();
+  });
+  fbSubmit.addEventListener('click', function(){
+    var topic = document.getElementById('fbTopic').value.trim();
+    var text = document.getElementById('fbText').value.trim();
+    if(!topic && !text){
+      showToast('请至少填写反馈类型或详细说明');
+      return;
+    }
+    closeModal();
+    document.getElementById('fbTopic').value = '';
+    document.getElementById('fbText').value = '';
+    showToast('反馈已提交，感谢你的帮助');
+  });
+})();
+</script>
+</body>
+</html>
